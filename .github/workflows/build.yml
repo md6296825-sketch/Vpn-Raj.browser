@@ -5,6 +5,10 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,9 +22,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Extract Mitu-raj-browser.zip
         run: |
@@ -36,13 +37,14 @@ jobs:
           if [ -f "./extracted_project/gradlew" ]; then
             PROJECT_DIR="./extracted_project"
           else
-            FOUND_GRADLEW=$(find ./extracted_project -maxdepth 3 -name "gradlew" -type f | head -n 1)
+            FOUND_GRADLEW=$(find ./extracted_project -maxdepth 4 -name "gradlew" -type f | head -n 1)
             if [ -z "$FOUND_GRADLEW" ]; then
               echo "ERROR: gradlew not found inside Mitu-raj-browser.zip."
               exit 1
             fi
             PROJECT_DIR=$(dirname "$FOUND_GRADLEW")
           fi
+          echo "Project directory found at: $PROJECT_DIR"
           echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
 
       - name: Prepare debug keystore if missing
