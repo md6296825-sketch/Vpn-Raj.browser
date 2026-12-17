@@ -18,7 +18,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -30,7 +29,6 @@ jobs:
             exit 1
           fi
           unzip -o Mitu-raj-browser.zip -d extracted_project
-          ls -la extracted_project
 
       - name: Locate Gradle project root
         id: locate
@@ -45,7 +43,6 @@ jobs:
             fi
             PROJECT_DIR=$(dirname "$FOUND_GRADLEW")
           fi
-          echo "Project directory found at: $PROJECT_DIR"
           echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
 
       - name: Prepare debug keystore if missing
