@@ -19,11 +19,15 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Extract Mitu-raj-browser.zip
+        run: |
+          unzip -o Mitu-raj-browser.zip
+          ls -la
+
       - name: Verify project files
         run: |
-          ls -la
           if [ ! -f ./gradlew ]; then
-            echo "ERROR: gradlew not found in repository root. Extract Mitu-raj-browser.zip and upload the project files (gradlew, app/, gradle/, build.gradle.kts, settings.gradle.kts) to the repo."
+            echo "ERROR: gradlew not found after extracting ZIP."
             exit 1
           fi
 
